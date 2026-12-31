@@ -356,6 +356,8 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://mypuzzleonline.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mypuzzleonline.com/"/>
   </url>
+  <url><loc>https://mypuzzleonline.com/kakuro.html</loc>
+  </url>
   <url><loc>https://mypuzzleonline.com/kontakt.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://mypuzzleonline.com/kontakt.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mypuzzleonline.com/en/kontakt.html"/>
@@ -985,6 +987,8 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://mypuzzleonline.com/ar/nonogramme.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://mypuzzleonline.com/zh/nonogramme.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mypuzzleonline.com/nonogramme.html"/>
+  </url>
+  <url><loc>https://mypuzzleonline.com/raetsel-drucken.html</loc>
   </url>
   <url><loc>https://mypuzzleonline.com/spiele.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://mypuzzleonline.com/spiele.html"/>

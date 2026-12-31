@@ -62,6 +62,13 @@ header.site nav a.active{color:var(--primary);background:var(--primary-soft)}
 .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
   color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.05rem;transition:.15s}
 .iconbtn:hover{background:var(--primary-soft);transform:translateY(-1px)}
+.burger{display:none}
+#gmenu{display:none;position:fixed;top:56px;left:0;right:0;max-height:74vh;overflow-y:auto;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:95;padding:12px}
+#gmenu.open{display:block}
+.gm-inner{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:680px;margin:0 auto}
+#gmenu a{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:.88rem;font-weight:600;line-height:1.2}
+#gmenu a:hover{background:var(--primary-soft);text-decoration:none}
+.gm-ico{font-size:1.15rem;flex:none}
 /* layout */
 main{max-width:1060px;margin:30px auto;padding:0 18px}
 main.narrow{max-width:780px}
@@ -158,7 +165,7 @@ main.narrow{max-width:780px}
 .cwclues li.active{color:var(--primary);font-weight:700}
 /* memory */
 .memg{display:grid;gap:9px;width:min(92vw,460px)}
-.memc{aspect-ratio:1;border-radius:11px;background:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:transparent;transition:transform .25s;user-select:none}
+.memc{aspect-ratio:1;border-radius:11px;background:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:transparent;transition:transform .25s;user-select:none;border:none;padding:0;font-family:inherit;appearance:none}
 .memc.up{background:var(--surface);border:1px solid var(--border);color:var(--text)}
 .memc.matched{background:rgba(16,185,129,.15);border:1px solid var(--success);color:var(--text)}
 /* hangman */
@@ -226,8 +233,17 @@ footer.site a{color:var(--muted);margin:0 5px}footer.site a:hover{color:var(--pr
 .ck-btns{display:flex;gap:8px}
 #ck button{padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-family:'Sora',sans-serif;font-weight:700;font-size:.8rem}
 #ck-ok{background:var(--primary);color:#fff}#ck-no{background:transparent;color:#cbd5e1;border:1px solid #475569}
-:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+.skip{position:fixed;top:-100px;left:8px;background:var(--primary);color:#fff;padding:10px 16px;border-radius:9px;z-index:2000;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
 @media(max-width:600px){header.site nav{order:3;width:100%;justify-content:center}.htools{margin-left:auto}.hero h1{font-size:1.6rem}}
+@media(max-width:768px){
+  footer.site{position:static;margin-top:34px}
+  body{padding-bottom:26px}
+  header.site nav{display:none}
+  .burger{display:flex}
+}
 </style>
 </head>
 <body>
@@ -381,7 +397,7 @@ function toast(ico,title,desc){var w=document.getElementById('toast-wrap');if(!w
   el.innerHTML='<div class="ti">'+ico+'</div><div><div class="tt">'+title+'</div><div class="td">'+desc+'</div></div>';
   w.appendChild(el);setTimeout(function(){el.style.opacity='0';setTimeout(function(){el.remove();},300);},3600);}
 MPO.toast=toast;
-function confetti(){var box=document.createElement('div');box.className='confetti';document.body.appendChild(box);
+function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var box=document.createElement('div');box.className='confetti';document.body.appendChild(box);
   var cols=['#6366F1','#F59E0B','#10B981','#EF4444','#0EA5E9'];
   for(var i=0;i<70;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'vw';
     p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.4)+'s';
@@ -432,6 +448,7 @@ var CH={
  ar:{games:'الألعاب',daily:'يومي',theme:'فاتح/داكن',ck:'نستخدم ملفات تعريف الارتباط للإعلانات (Google AdSense). يتم حفظ التقدم محليًا فقط. ',more:'اعرف المزيد',ckOk:'قبول الكل',ckNo:'الضرورية فقط',knowledge:'المعرفة',help:'مساعدة',about:'من نحن',contact:'اتصل بنا',imprint:'بيانات الناشر',privacy:'الخصوصية',tag:'© 2025 mypuzzleonline.com · بدون حساب · العب مجانًا'},
  zh:{games:'游戏',daily:'每日',theme:'浅色/深色',ck:'我们使用 Cookie 投放广告（Google AdSense）。游戏进度仅保存在本地。',more:'了解更多',ckOk:'全部接受',ckNo:'仅必要',knowledge:'知识',help:'帮助',about:'关于我们',contact:'联系我们',imprint:'法律声明',privacy:'隐私',tag:'© 2025 mypuzzleonline.com · 无需账户 · 免费畅玩'}
 };
+var MENU={"de": [["sudoku.html", "🔢", "Sudoku"], ["kreuzwort.html", "✏️", "Kreuzworträtsel"], ["wortsuche.html", "🔍", "Wortsuche"], ["wort-scramble.html", "🌀", "Word Scramble"], ["hangman.html", "🪢", "Hangman"], ["memory.html", "🃏", "Memory"], ["anagramme.html", "🔤", "Anagramme"], ["zahlenfolgen.html", "➗", "Zahlenfolgen"], ["mathe-raetsel.html", "🧮", "Mathe-Rätsel"], ["muster-erkennung.html", "🧷", "Muster-Erkennung"], ["trivia-quiz.html", "❓", "Trivia-Quiz"], ["denksport.html", "🧠", "Denksport"], ["logik-raster.html", "🔲", "Logik-Raster"], ["kakuro.html", "➕", "Kakuro"], ["spot-the-difference.html", "🔎", "Fehlersuche"], ["zahlenfusion.html", "🟧", "Zahlenfusion"], ["wort-des-tages.html", "🟩", "Wort des Tages"], ["nonogramme.html", "🖼️", "Nonogramme"]], "en": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Number Fusion"], ["nonogramme.html", "🖼️", "Nonograms"], ["zahlenfolgen.html", "➗", "Number Sequences"], ["mathe-raetsel.html", "🧮", "Math Challenge"], ["muster-erkennung.html", "🧷", "Pattern Recognition"], ["memory.html", "🃏", "Memory"]], "fr": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusion de nombres"], ["nonogramme.html", "🖼️", "Nonogrammes"], ["zahlenfolgen.html", "➗", "Suites de nombres"], ["mathe-raetsel.html", "🧮", "Défi mathématique"], ["muster-erkennung.html", "🧷", "Reconnaissance de motifs"], ["memory.html", "🃏", "Memory"]], "es": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusión de números"], ["nonogramme.html", "🖼️", "Nonogramas"], ["zahlenfolgen.html", "➗", "Secuencias numéricas"], ["mathe-raetsel.html", "🧮", "Reto matemático"], ["muster-erkennung.html", "🧷", "Reconocimiento de patrones"], ["memory.html", "🃏", "Memoria"]], "it": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusione di numeri"], ["nonogramme.html", "🖼️", "Nonogrammi"], ["zahlenfolgen.html", "➗", "Sequenze numeriche"], ["mathe-raetsel.html", "🧮", "Sfida matematica"], ["muster-erkennung.html", "🧷", "Riconoscimento di schemi"], ["memory.html", "🃏", "Memory"]], "pt": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusão de números"], ["nonogramme.html", "🖼️", "Nonogramas"], ["zahlenfolgen.html", "➗", "Sequências numéricas"], ["mathe-raetsel.html", "🧮", "Desafio matemático"], ["muster-erkennung.html", "🧷", "Reconhecimento de padrões"], ["memory.html", "🃏", "Memória"]], "nl": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Getallenfusie"], ["nonogramme.html", "🖼️", "Nonogrammen"], ["zahlenfolgen.html", "➗", "Getallenreeksen"], ["mathe-raetsel.html", "🧮", "Rekenuitdaging"], ["muster-erkennung.html", "🧷", "Patroonherkenning"], ["memory.html", "🃏", "Memory"]], "pl": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fuzja liczb"], ["nonogramme.html", "🖼️", "Nonogramy"], ["zahlenfolgen.html", "➗", "Ciągi liczbowe"], ["mathe-raetsel.html", "🧮", "Wyzwanie matematyczne"], ["muster-erkennung.html", "🧷", "Rozpoznawanie wzorów"], ["memory.html", "🃏", "Memory"]], "tr": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Sayı Birleştirme"], ["nonogramme.html", "🖼️", "Nonogramlar"], ["zahlenfolgen.html", "➗", "Sayı Dizileri"], ["mathe-raetsel.html", "🧮", "Matematik Yarışı"], ["muster-erkennung.html", "🧷", "Desen Tanıma"], ["memory.html", "🃏", "Hafıza"]], "ar": [["sudoku.html", "🔢", "سودوكو"], ["zahlenfusion.html", "🟧", "دمج الأرقام"], ["nonogramme.html", "🖼️", "نونوغرام"], ["zahlenfolgen.html", "➗", "متتاليات عددية"], ["mathe-raetsel.html", "🧮", "تحدٍّ رياضي"], ["muster-erkennung.html", "🧷", "تمييز الأنماط"], ["memory.html", "🃏", "ذاكرة"]], "zh": [["sudoku.html", "🔢", "数独"], ["zahlenfusion.html", "🟧", "数字融合"], ["nonogramme.html", "🖼️", "数织"], ["zahlenfolgen.html", "➗", "数列"], ["mathe-raetsel.html", "🧮", "数学挑战"], ["muster-erkennung.html", "🧷", "规律识别"], ["memory.html", "🃏", "记忆翻牌"]]};
 function T(){return CH[MPO.lang]||CH.de;}
 function infoHref(p){if(MPO.lang==='de')return p;if((LOCALINFO[MPO.lang]||[]).indexOf(p)>=0)return p;return '../'+p;}
 function langSwitch(){
@@ -440,17 +457,24 @@ function langSwitch(){
   var opts=ls.map(function(L){var href=(cur==='de'?'':'../')+(L==='de'?'':L+'/')+MPO.slug;return '<option value="'+href+'"'+(L===cur?' selected':'')+'>'+(FLAG[L]||'')+' '+(NAME[L]||L)+'</option>';}).join('');
   return '<select class="langsel" aria-label="Language" onchange="if(this.value)location.href=this.value" style="font-family:inherit;font-size:.74rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 6px;cursor:pointer;max-width:160px">'+opts+'</select>';
 }
+var SKIP={de:'Zum Inhalt springen',en:'Skip to content',fr:'Aller au contenu',es:'Saltar al contenido',it:'Vai al contenuto',pt:'Saltar para o conteúdo',nl:'Naar inhoud',pl:'Przejdź do treści',tr:'İçeriğe geç',ar:'تخطَّ إلى المحتوى',zh:'跳到内容'};
+function gameMenu(){
+  var t=T();var list=MENU[MPO.lang]||MENU.de;
+  var head=[['spiele.html','🎮',t.games],['daily.html','📅',t.daily]];
+  var items=head.concat(list).map(function(g){return '<a href="'+g[0]+'"><span class="gm-ico" aria-hidden="true">'+g[1]+'</span>'+g[2]+'</a>';}).join('');
+  return '<div id="gmenu" role="navigation" aria-label="'+t.games+'"><div class="gm-inner">'+items+'</div></div>';
+}
 function header(active){
-  var t=T();
+  var t=T();var sk=SKIP[MPO.lang]||SKIP.de;
   var links=[['spiele.html',t.games,'games'],['daily.html',t.daily,'daily']];
   var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(active===l[2]?' class="active"':'')+'>'+l[1]+'</a>';}).join('');
-  return '<header class="site"><a href="index.html" class="logo">🧩 my<b>puzzle</b>online</a><nav>'+nav+'</nav><div class="htools">'+langSwitch()+'<button class="iconbtn" id="themeBtn" title="'+t.theme+'" onclick="MPO.toggleTheme()">🌙</button></div></header>';
+  return '<a href="#maincontent" class="skip">'+sk+'</a><header class="site"><a href="index.html" class="logo">🧩 my<b>puzzle</b>online</a><nav>'+nav+'</nav><div class="htools"><button class="iconbtn burger" id="burger" aria-label="'+t.games+'" aria-haspopup="true" aria-controls="gmenu" aria-expanded="false">☰</button>'+langSwitch()+'<button class="iconbtn" id="themeBtn" title="'+t.theme+'" aria-label="'+t.theme+'" onclick="MPO.toggleTheme()">🌙</button></div></header>'+gameMenu();
 }
 function footer(){
   var t=T();
   var items=[['spiele.html',t.games],['daily.html',t.daily],[infoHref('wissen.html'),t.knowledge],[infoHref('faq.html'),'FAQ'],[infoHref('hilfe.html'),t.help],[infoHref('ueber-uns.html'),t.about],[infoHref('kontakt.html'),t.contact],[infoHref('impressum.html'),t.imprint],[infoHref('datenschutz.html'),t.privacy]];
   var fl=items.map(function(l){return '<a href="'+l[0]+'">'+l[1]+'</a>';}).join(' · ');
-  return '<div id="toast-wrap"></div>'+
+  return '<div id="toast-wrap" role="status" aria-live="polite" aria-atomic="true"></div>'+
    '<div id="ck"><p>'+t.ck+'<a href="'+infoHref('datenschutz.html')+'">'+t.more+'</a></p>'+
    '<div class="ck-btns"><button id="ck-ok" onclick="MPO._ck(\'all\')">'+t.ckOk+'</button><button id="ck-no" onclick="MPO._ck(\'necessary\')">'+t.ckNo+'</button></div></div>'+
    '<footer class="site"><div>'+fl+'</div>'+
@@ -462,9 +486,15 @@ MPO.activeNav='';
 document.addEventListener('DOMContentLoaded',function(){
   document.body.insertAdjacentHTML('afterbegin',header(MPO.activeNav));
   document.body.insertAdjacentHTML('beforeend',footer());
+  var mc=document.querySelector('main');if(mc){if(!mc.id)mc.id='maincontent';mc.setAttribute('tabindex','-1');}
   var t=store.g('theme',null)|| (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   document.documentElement.setAttribute('data-theme',t);
   var b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
+  var bg=document.getElementById('burger'),gm=document.getElementById('gmenu'),hd=document.querySelector('header.site');
+  if(bg&&gm){
+    bg.addEventListener('click',function(e){e.stopPropagation();var open=gm.classList.toggle('open');bg.setAttribute('aria-expanded',open?'true':'false');if(open&&hd)gm.style.top=hd.offsetHeight+'px';});
+    document.addEventListener('click',function(e){if(gm.classList.contains('open')&&!gm.contains(e.target)&&e.target!==bg){gm.classList.remove('open');bg.setAttribute('aria-expanded','false');}});
+  }
   if(!store.g('cookie_consent',null)){var c=document.getElementById('ck');if(c)c.style.display='flex';}
   if('serviceWorker' in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}}catch(e){}}
   if(typeof window.initPage==='function')window.initPage();

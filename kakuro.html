@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="de" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Math Challenge – mental arithmetic | MyPuzzleOnline</title>
-<meta name="description" content="Solve as many mental-arithmetic problems as possible in 60 seconds. Three difficulty levels, free and without sign-up.">
-<link rel="canonical" href="https://mypuzzleonline.com/en/mathe-raetsel.html">
-<link rel="alternate" hreflang="de" href="https://mypuzzleonline.com/mathe-raetsel.html"><link rel="alternate" hreflang="en" href="https://mypuzzleonline.com/en/mathe-raetsel.html"><link rel="alternate" hreflang="x-default" href="https://mypuzzleonline.com/mathe-raetsel.html">
+<title>Kakuro – Zahlen-Kreuzworträtsel online spielen | MyPuzzleOnline</title>
+<meta name="description" content="Kakuro kostenlos online spielen: Trage Ziffern 1–9 so ein, dass jede Reihe die vorgegebene Summe ergibt – ohne Wiederholung. Zwei Schwierigkeitsstufen, ohne Anmeldung.">
+<link rel="canonical" href="https://mypuzzleonline.com/kakuro.html">
+
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyPuzzleOnline">
-<meta property="og:title" content="Math Challenge – mental arithmetic | MyPuzzleOnline">
-<meta property="og:description" content="Solve as many mental-arithmetic problems as possible in 60 seconds. Three difficulty levels, free and without sign-up.">
-<meta property="og:url" content="https://mypuzzleonline.com/en/mathe-raetsel.html">
+<meta property="og:title" content="Kakuro – Zahlen-Kreuzworträtsel online spielen | MyPuzzleOnline">
+<meta property="og:description" content="Kakuro kostenlos online spielen: Trage Ziffern 1–9 so ein, dass jede Reihe die vorgegebene Summe ergibt – ohne Wiederholung. Zwei Schwierigkeitsstufen, ohne Anmeldung.">
+<meta property="og:url" content="https://mypuzzleonline.com/kakuro.html">
 <meta property="og:image" content="https://mypuzzleonline.com/og-image.png">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Math Challenge – mental arithmetic | MyPuzzleOnline">
-<meta name="twitter:description" content="Solve as many mental-arithmetic problems as possible in 60 seconds. Three difficulty levels, free and without sign-up.">
+<meta name="twitter:title" content="Kakuro – Zahlen-Kreuzworträtsel online spielen | MyPuzzleOnline">
+<meta name="twitter:description" content="Kakuro kostenlos online spielen: Trage Ziffern 1–9 so ein, dass jede Reihe die vorgegebene Summe ergibt – ohne Wiederholung. Zwei Schwierigkeitsstufen, ohne Anmeldung.">
 <meta name="twitter:image" content="https://mypuzzleonline.com/og-image.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#6366F1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MyPuzzleOnline","url":"https://mypuzzleonline.com/","logo":"https://mypuzzleonline.com/icon-512.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MyPuzzleOnline","url":"https://mypuzzleonline.com/","inLanguage":"de"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Math Challenge", "description": "Solve as many mental-arithmetic problems as possible in 60 seconds. Three difficulty levels, free and without sign-up.", "url": "https://mypuzzleonline.com/en/mathe-raetsel.html", "genre": "Puzzle", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MyPuzzleOnline"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Kakuro", "description": "Kakuro kostenlos online spielen: Trage Ziffern 1\u20139 so ein, dass jede Reihe die vorgegebene Summe ergibt \u2013 ohne Wiederholung. Zwei Schwierigkeitsstufen, ohne Anmeldung.", "url": "https://mypuzzleonline.com/kakuro.html", "genre": "Puzzle", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "de", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MyPuzzleOnline"}}</script>
 <script>(function(){try{var t=localStorage.getItem('mpo_theme');t=t?JSON.parse(t):((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1921537428828630" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +62,13 @@ header.site nav a.active{color:var(--primary);background:var(--primary-soft)}
 .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
   color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.05rem;transition:.15s}
 .iconbtn:hover{background:var(--primary-soft);transform:translateY(-1px)}
+.burger{display:none}
+#gmenu{display:none;position:fixed;top:56px;left:0;right:0;max-height:74vh;overflow-y:auto;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:95;padding:12px}
+#gmenu.open{display:block}
+.gm-inner{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:680px;margin:0 auto}
+#gmenu a{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:.88rem;font-weight:600;line-height:1.2}
+#gmenu a:hover{background:var(--primary-soft);text-decoration:none}
+.gm-ico{font-size:1.15rem;flex:none}
 /* layout */
 main{max-width:1060px;margin:30px auto;padding:0 18px}
 main.narrow{max-width:780px}
@@ -158,7 +165,7 @@ main.narrow{max-width:780px}
 .cwclues li.active{color:var(--primary);font-weight:700}
 /* memory */
 .memg{display:grid;gap:9px;width:min(92vw,460px)}
-.memc{aspect-ratio:1;border-radius:11px;background:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:transparent;transition:transform .25s;user-select:none}
+.memc{aspect-ratio:1;border-radius:11px;background:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:transparent;transition:transform .25s;user-select:none;border:none;padding:0;font-family:inherit;appearance:none}
 .memc.up{background:var(--surface);border:1px solid var(--border);color:var(--text)}
 .memc.matched{background:rgba(16,185,129,.15);border:1px solid var(--success);color:var(--text)}
 /* hangman */
@@ -226,25 +233,53 @@ footer.site a{color:var(--muted);margin:0 5px}footer.site a:hover{color:var(--pr
 .ck-btns{display:flex;gap:8px}
 #ck button{padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-family:'Sora',sans-serif;font-weight:700;font-size:.8rem}
 #ck-ok{background:var(--primary);color:#fff}#ck-no{background:transparent;color:#cbd5e1;border:1px solid #475569}
-:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+.skip{position:fixed;top:-100px;left:8px;background:var(--primary);color:#fff;padding:10px 16px;border-radius:9px;z-index:2000;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
 @media(max-width:600px){header.site nav{order:3;width:100%;justify-content:center}.htools{margin-left:auto}.hero h1{font-size:1.6rem}}
+@media(max-width:768px){
+  footer.site{position:static;margin-top:34px}
+  body{padding-bottom:26px}
+  header.site nav{display:none}
+  .burger{display:flex}
+}
 </style>
 </head>
 <body>
 
+<style>
+.kak-mode{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.kak-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.kak-grid{display:grid;gap:2px;background:var(--border);border:2px solid #1e293b;border-radius:6px;overflow:hidden;width:min(94vw,440px)}
+.kak-cell{aspect-ratio:1;position:relative;background:var(--surface)}
+.kak-black{background:#1e293b}
+.kak-clue{background:#334155;color:#fff;background-image:linear-gradient(to top right,transparent calc(50% - 1px),#7c8aa0 calc(50% - 1px),#7c8aa0 calc(50% + 1px),transparent calc(50% + 1px))}
+.kak-clue .kr{position:absolute;top:1px;right:3px;font-size:clamp(.5rem,2.7vw,.82rem);font-weight:700;line-height:1}
+.kak-clue .kd{position:absolute;bottom:1px;left:3px;font-size:clamp(.5rem,2.7vw,.82rem);font-weight:700;line-height:1}
+.kak-white{cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(1rem,5.4vw,1.6rem);color:var(--primary-ink);background:var(--surface)}
+.kak-white.sel{background:var(--primary-soft);outline:3px solid var(--primary);outline-offset:-3px}
+.kak-white.bad{color:var(--danger)}
+.kak-white.done{color:var(--success)}
+.kak-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:330px;width:100%}
+.kak-pad button{font-family:'Sora',sans-serif;font-weight:800;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);height:48px;cursor:pointer;font-size:1.1rem}
+.kak-pad button:active{background:var(--primary-soft)}
+.kak-pad .era{grid-column:span 2;font-size:.95rem}
+.kak-help{max-width:440px;margin:0 auto 4px;font-size:.83rem;color:var(--muted);text-align:center;line-height:1.55}
+</style>
 <main class="narrow">
-  <div class="page-head"><h1>🧮 Math Challenge</h1><p class="sub">Solve as many problems as possible in 60 seconds!</p></div>
-  <div class="gamewrap">
-    <div class="toolbar">
-      <button class="btn sm" data-lvl="easy">Easy</button>
-      <button class="btn sm primary" data-lvl="medium">Medium</button>
-      <button class="btn sm" data-lvl="hard">Hard</button>
-    </div>
-    <div class="toolbar"><span class="pill" id="score">Score: 0</span><span class="timer" id="time">60s</span></div>
-    <div class="bigq" id="q">Ready?</div>
-    <div class="field" style="width:min(92vw,240px)"><input id="answer" type="number" inputmode="numeric" placeholder="?" autocomplete="off" disabled></div>
-    <button class="btn primary" id="startbtn">▶ Start</button>
-    <p id="msg" style="font-size:.85rem;color:var(--muted);min-height:1.2em"></p>
+  <div class="page-head"><h1>➕ Kakuro</h1><p class="sub">Das Zahlen-Kreuzworträtsel: Trage Ziffern 1–9 so ein, dass jede Reihe die vorgegebene Summe ergibt – ohne Wiederholung innerhalb einer Reihe.</p></div>
+  <div class="kak-help">Die Zahl <b>oben rechts</b> in einem dunklen Feld ist die Summe der weißen Felder <b>rechts daneben</b>, die Zahl <b>unten links</b> die Summe der Felder <b>darunter</b>. In jeder Summen-Reihe darf jede Ziffer nur <b>einmal</b> vorkommen.</div>
+  <div class="kak-mode">
+    <button class="btn sm primary" id="mEasy">Leicht</button>
+    <button class="btn sm" id="mMed">Mittel</button>
+    <button class="btn sm" id="mNew">↺ Neues Rätsel</button>
+    <button class="btn sm" id="mHint">💡 Hinweis</button>
+  </div>
+  <div class="kak-wrap">
+    <div class="kak-grid" id="kgrid"></div>
+    <div class="kak-pad" id="kpad"></div>
+    <p id="kmsg" style="font-size:.9rem;color:var(--muted);min-height:1.3em;text-align:center"></p>
   </div>
 </main>
 
@@ -368,7 +403,7 @@ function toast(ico,title,desc){var w=document.getElementById('toast-wrap');if(!w
   el.innerHTML='<div class="ti">'+ico+'</div><div><div class="tt">'+title+'</div><div class="td">'+desc+'</div></div>';
   w.appendChild(el);setTimeout(function(){el.style.opacity='0';setTimeout(function(){el.remove();},300);},3600);}
 MPO.toast=toast;
-function confetti(){var box=document.createElement('div');box.className='confetti';document.body.appendChild(box);
+function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var box=document.createElement('div');box.className='confetti';document.body.appendChild(box);
   var cols=['#6366F1','#F59E0B','#10B981','#EF4444','#0EA5E9'];
   for(var i=0;i<70;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'vw';
     p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.4)+'s';
@@ -402,64 +437,150 @@ MPO.recordWin=function(game,opts){
 };
 
 /* ---------- chrome (i18n) ---------- */
-MPO.lang='de';MPO.slug='index.html';MPO.bi=false;
-function T(){
-  if(MPO.lang==='en')return {games:'Games',daily:'Daily',theme:'Light/Dark',
-    ck:'We use cookies for advertising (Google AdSense). Game progress is stored locally only. ',more:'Learn more',
-    ckOk:'Accept all',ckNo:'Only necessary',
-    foot:[['spiele.html','Games'],['daily.html','Daily'],['../wissen.html','Knowledge'],['faq.html','FAQ'],['hilfe.html','Help'],['ueber-uns.html','About'],['../kontakt.html','Contact'],['impressum.html','Imprint'],['datenschutz.html','Privacy']],
-    tag:'\u00A9 2025 mypuzzleonline.com \u00B7 No account needed \u00B7 Play for free',priv:'../datenschutz.html',sw:'DE'};
-  return {games:'Spiele',daily:'Daily',theme:'Hell/Dunkel',
-    ck:'Wir nutzen Cookies f\u00FCr Werbung (Google AdSense). Spielfortschritte werden nur lokal gespeichert. ',more:'Mehr erfahren',
-    ckOk:'Alle akzeptieren',ckNo:'Nur notwendige',
-    foot:[['spiele.html','Spiele'],['daily.html','Daily'],['wissen.html','Wissen'],['faq.html','FAQ'],['hilfe.html','Hilfe'],['ueber-uns.html','\u00DCber uns'],['kontakt.html','Kontakt'],['impressum.html','Impressum'],['datenschutz.html','Datenschutz']],
-    tag:'\u00A9 2025 mypuzzleonline.com \u00B7 Kein Konto n\u00F6tig \u00B7 Kostenlos spielen',priv:'datenschutz.html',sw:'EN'};
+MPO.lang='de';MPO.slug='index.html';MPO.langs=["de"];
+var NAME={de:'Deutsch',en:'English',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',pl:'Polski',tr:'Türkçe',ar:'العربية',zh:'中文'};
+var FLAG={de:'🇩🇪',en:'🇬🇧',fr:'🇫🇷',es:'🇪🇸',it:'🇮🇹',pt:'🇵🇹',nl:'🇳🇱',pl:'🇵🇱',tr:'🇹🇷',ar:'🇸🇦',zh:'🇨🇳'};
+var LOCALINFO={en:['faq.html','hilfe.html','ueber-uns.html','impressum.html','datenschutz.html','kontakt.html']};
+var CH={
+ de:{games:'Spiele',daily:'Daily',theme:'Hell/Dunkel',ck:'Wir nutzen Cookies für Werbung (Google AdSense). Spielfortschritte werden nur lokal gespeichert. ',more:'Mehr erfahren',ckOk:'Alle akzeptieren',ckNo:'Nur notwendige',knowledge:'Wissen',help:'Hilfe',about:'Über uns',contact:'Kontakt',imprint:'Impressum',privacy:'Datenschutz',tag:'© 2025 mypuzzleonline.com · Kein Konto nötig · Kostenlos spielen'},
+ en:{games:'Games',daily:'Daily',theme:'Light/Dark',ck:'We use cookies for advertising (Google AdSense). Game progress is stored locally only. ',more:'Learn more',ckOk:'Accept all',ckNo:'Only necessary',knowledge:'Knowledge',help:'Help',about:'About',contact:'Contact',imprint:'Imprint',privacy:'Privacy',tag:'© 2025 mypuzzleonline.com · No account needed · Play for free'},
+ fr:{games:'Jeux',daily:'Quotidien',theme:'Clair/Sombre',ck:'Nous utilisons des cookies à des fins publicitaires (Google AdSense). La progression est enregistrée uniquement en local. ',more:'En savoir plus',ckOk:'Tout accepter',ckNo:'Nécessaires uniquement',knowledge:'Savoir',help:'Aide',about:'À propos',contact:'Contact',imprint:'Mentions légales',privacy:'Confidentialité',tag:'© 2025 mypuzzleonline.com · Sans compte · Jouez gratuitement'},
+ es:{games:'Juegos',daily:'Diario',theme:'Claro/Oscuro',ck:'Usamos cookies con fines publicitarios (Google AdSense). El progreso se guarda solo de forma local. ',more:'Más información',ckOk:'Aceptar todo',ckNo:'Solo necesarias',knowledge:'Conocimiento',help:'Ayuda',about:'Acerca de',contact:'Contacto',imprint:'Aviso legal',privacy:'Privacidad',tag:'© 2025 mypuzzleonline.com · Sin cuenta · Juega gratis'},
+ it:{games:'Giochi',daily:'Giornaliero',theme:'Chiaro/Scuro',ck:'Usiamo i cookie a fini pubblicitari (Google AdSense). I progressi vengono salvati solo in locale. ',more:'Scopri di più',ckOk:'Accetta tutto',ckNo:'Solo necessari',knowledge:'Sapere',help:'Aiuto',about:'Chi siamo',contact:'Contatti',imprint:'Note legali',privacy:'Privacy',tag:'© 2025 mypuzzleonline.com · Nessun account · Gioca gratis'},
+ pt:{games:'Jogos',daily:'Diário',theme:'Claro/Escuro',ck:'Usamos cookies para publicidade (Google AdSense). O progresso é guardado apenas localmente. ',more:'Saber mais',ckOk:'Aceitar tudo',ckNo:'Apenas necessários',knowledge:'Conhecimento',help:'Ajuda',about:'Sobre',contact:'Contacto',imprint:'Informação legal',privacy:'Privacidade',tag:'© 2025 mypuzzleonline.com · Sem conta · Jogue grátis'},
+ nl:{games:'Spellen',daily:'Dagelijks',theme:'Licht/Donker',ck:'We gebruiken cookies voor advertenties (Google AdSense). Voortgang wordt alleen lokaal opgeslagen. ',more:'Meer informatie',ckOk:'Alles accepteren',ckNo:'Alleen noodzakelijke',knowledge:'Kennis',help:'Help',about:'Over ons',contact:'Contact',imprint:'Colofon',privacy:'Privacy',tag:'© 2025 mypuzzleonline.com · Geen account nodig · Gratis spelen'},
+ pl:{games:'Gry',daily:'Codziennie',theme:'Jasny/Ciemny',ck:'Używamy plików cookie do reklam (Google AdSense). Postępy zapisywane są tylko lokalnie. ',more:'Dowiedz się więcej',ckOk:'Zaakceptuj wszystko',ckNo:'Tylko niezbędne',knowledge:'Wiedza',help:'Pomoc',about:'O nas',contact:'Kontakt',imprint:'Nota prawna',privacy:'Prywatność',tag:'© 2025 mypuzzleonline.com · Bez konta · Graj za darmo'},
+ tr:{games:'Oyunlar',daily:'Günlük',theme:'Açık/Koyu',ck:'Reklam için çerez kullanıyoruz (Google AdSense). İlerleme yalnızca yerel olarak saklanır. ',more:'Daha fazla bilgi',ckOk:'Tümünü kabul et',ckNo:'Yalnızca gerekli',knowledge:'Bilgi',help:'Yardım',about:'Hakkımızda',contact:'İletişim',imprint:'Künye',privacy:'Gizlilik',tag:'© 2025 mypuzzleonline.com · Hesap gerekmez · Ücretsiz oyna'},
+ ar:{games:'الألعاب',daily:'يومي',theme:'فاتح/داكن',ck:'نستخدم ملفات تعريف الارتباط للإعلانات (Google AdSense). يتم حفظ التقدم محليًا فقط. ',more:'اعرف المزيد',ckOk:'قبول الكل',ckNo:'الضرورية فقط',knowledge:'المعرفة',help:'مساعدة',about:'من نحن',contact:'اتصل بنا',imprint:'بيانات الناشر',privacy:'الخصوصية',tag:'© 2025 mypuzzleonline.com · بدون حساب · العب مجانًا'},
+ zh:{games:'游戏',daily:'每日',theme:'浅色/深色',ck:'我们使用 Cookie 投放广告（Google AdSense）。游戏进度仅保存在本地。',more:'了解更多',ckOk:'全部接受',ckNo:'仅必要',knowledge:'知识',help:'帮助',about:'关于我们',contact:'联系我们',imprint:'法律声明',privacy:'隐私',tag:'© 2025 mypuzzleonline.com · 无需账户 · 免费畅玩'}
+};
+var MENU={"de": [["sudoku.html", "🔢", "Sudoku"], ["kreuzwort.html", "✏️", "Kreuzworträtsel"], ["wortsuche.html", "🔍", "Wortsuche"], ["wort-scramble.html", "🌀", "Word Scramble"], ["hangman.html", "🪢", "Hangman"], ["memory.html", "🃏", "Memory"], ["anagramme.html", "🔤", "Anagramme"], ["zahlenfolgen.html", "➗", "Zahlenfolgen"], ["mathe-raetsel.html", "🧮", "Mathe-Rätsel"], ["muster-erkennung.html", "🧷", "Muster-Erkennung"], ["trivia-quiz.html", "❓", "Trivia-Quiz"], ["denksport.html", "🧠", "Denksport"], ["logik-raster.html", "🔲", "Logik-Raster"], ["kakuro.html", "➕", "Kakuro"], ["spot-the-difference.html", "🔎", "Fehlersuche"], ["zahlenfusion.html", "🟧", "Zahlenfusion"], ["wort-des-tages.html", "🟩", "Wort des Tages"], ["nonogramme.html", "🖼️", "Nonogramme"]], "en": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Number Fusion"], ["nonogramme.html", "🖼️", "Nonograms"], ["zahlenfolgen.html", "➗", "Number Sequences"], ["mathe-raetsel.html", "🧮", "Math Challenge"], ["muster-erkennung.html", "🧷", "Pattern Recognition"], ["memory.html", "🃏", "Memory"]], "fr": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusion de nombres"], ["nonogramme.html", "🖼️", "Nonogrammes"], ["zahlenfolgen.html", "➗", "Suites de nombres"], ["mathe-raetsel.html", "🧮", "Défi mathématique"], ["muster-erkennung.html", "🧷", "Reconnaissance de motifs"], ["memory.html", "🃏", "Memory"]], "es": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusión de números"], ["nonogramme.html", "🖼️", "Nonogramas"], ["zahlenfolgen.html", "➗", "Secuencias numéricas"], ["mathe-raetsel.html", "🧮", "Reto matemático"], ["muster-erkennung.html", "🧷", "Reconocimiento de patrones"], ["memory.html", "🃏", "Memoria"]], "it": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusione di numeri"], ["nonogramme.html", "🖼️", "Nonogrammi"], ["zahlenfolgen.html", "➗", "Sequenze numeriche"], ["mathe-raetsel.html", "🧮", "Sfida matematica"], ["muster-erkennung.html", "🧷", "Riconoscimento di schemi"], ["memory.html", "🃏", "Memory"]], "pt": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusão de números"], ["nonogramme.html", "🖼️", "Nonogramas"], ["zahlenfolgen.html", "➗", "Sequências numéricas"], ["mathe-raetsel.html", "🧮", "Desafio matemático"], ["muster-erkennung.html", "🧷", "Reconhecimento de padrões"], ["memory.html", "🃏", "Memória"]], "nl": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Getallenfusie"], ["nonogramme.html", "🖼️", "Nonogrammen"], ["zahlenfolgen.html", "➗", "Getallenreeksen"], ["mathe-raetsel.html", "🧮", "Rekenuitdaging"], ["muster-erkennung.html", "🧷", "Patroonherkenning"], ["memory.html", "🃏", "Memory"]], "pl": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fuzja liczb"], ["nonogramme.html", "🖼️", "Nonogramy"], ["zahlenfolgen.html", "➗", "Ciągi liczbowe"], ["mathe-raetsel.html", "🧮", "Wyzwanie matematyczne"], ["muster-erkennung.html", "🧷", "Rozpoznawanie wzorów"], ["memory.html", "🃏", "Memory"]], "tr": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Sayı Birleştirme"], ["nonogramme.html", "🖼️", "Nonogramlar"], ["zahlenfolgen.html", "➗", "Sayı Dizileri"], ["mathe-raetsel.html", "🧮", "Matematik Yarışı"], ["muster-erkennung.html", "🧷", "Desen Tanıma"], ["memory.html", "🃏", "Hafıza"]], "ar": [["sudoku.html", "🔢", "سودوكو"], ["zahlenfusion.html", "🟧", "دمج الأرقام"], ["nonogramme.html", "🖼️", "نونوغرام"], ["zahlenfolgen.html", "➗", "متتاليات عددية"], ["mathe-raetsel.html", "🧮", "تحدٍّ رياضي"], ["muster-erkennung.html", "🧷", "تمييز الأنماط"], ["memory.html", "🃏", "ذاكرة"]], "zh": [["sudoku.html", "🔢", "数独"], ["zahlenfusion.html", "🟧", "数字融合"], ["nonogramme.html", "🖼️", "数织"], ["zahlenfolgen.html", "➗", "数列"], ["mathe-raetsel.html", "🧮", "数学挑战"], ["muster-erkennung.html", "🧷", "规律识别"], ["memory.html", "🃏", "记忆翻牌"]]};
+function T(){return CH[MPO.lang]||CH.de;}
+function infoHref(p){if(MPO.lang==='de')return p;if((LOCALINFO[MPO.lang]||[]).indexOf(p)>=0)return p;return '../'+p;}
+function langSwitch(){
+  var ls=MPO.langs||[MPO.lang];if(ls.length<2)return '';
+  var cur=MPO.lang;
+  var opts=ls.map(function(L){var href=(cur==='de'?'':'../')+(L==='de'?'':L+'/')+MPO.slug;return '<option value="'+href+'"'+(L===cur?' selected':'')+'>'+(FLAG[L]||'')+' '+(NAME[L]||L)+'</option>';}).join('');
+  return '<select class="langsel" aria-label="Language" onchange="if(this.value)location.href=this.value" style="font-family:inherit;font-size:.74rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 6px;cursor:pointer;max-width:160px">'+opts+'</select>';
+}
+var SKIP={de:'Zum Inhalt springen',en:'Skip to content',fr:'Aller au contenu',es:'Saltar al contenido',it:'Vai al contenuto',pt:'Saltar para o conteúdo',nl:'Naar inhoud',pl:'Przejdź do treści',tr:'İçeriğe geç',ar:'تخطَّ إلى المحتوى',zh:'跳到内容'};
+function gameMenu(){
+  var t=T();var list=MENU[MPO.lang]||MENU.de;
+  var head=[['spiele.html','🎮',t.games],['daily.html','📅',t.daily]];
+  var items=head.concat(list).map(function(g){return '<a href="'+g[0]+'"><span class="gm-ico" aria-hidden="true">'+g[1]+'</span>'+g[2]+'</a>';}).join('');
+  return '<div id="gmenu" role="navigation" aria-label="'+t.games+'"><div class="gm-inner">'+items+'</div></div>';
 }
 function header(active){
-  var t=T();
+  var t=T();var sk=SKIP[MPO.lang]||SKIP.de;
   var links=[['spiele.html',t.games,'games'],['daily.html',t.daily,'daily']];
   var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(active===l[2]?' class="active"':'')+'>'+l[1]+'</a>';}).join('');
-  var sw='';
-  if(MPO.bi){var other=(MPO.lang==='en')?('../'+MPO.slug):('en/'+MPO.slug);sw='<a class="iconbtn" id="langBtn" title="'+t.sw+'" href="'+other+'" style="text-decoration:none;font-weight:700;font-size:.76rem;display:inline-flex;align-items:center;justify-content:center">'+t.sw+'</a>';}
-  return '<header class="site"><a href="index.html" class="logo">🧩 my<b>puzzle</b>online</a><nav>'+nav+
-   '</nav><div class="htools">'+sw+'<button class="iconbtn" id="themeBtn" title="'+t.theme+'" onclick="MPO.toggleTheme()">🌙</button></div></header>';
+  return '<a href="#maincontent" class="skip">'+sk+'</a><header class="site"><a href="index.html" class="logo">🧩 my<b>puzzle</b>online</a><nav>'+nav+'</nav><div class="htools"><button class="iconbtn burger" id="burger" aria-label="'+t.games+'" aria-haspopup="true" aria-controls="gmenu" aria-expanded="false">☰</button>'+langSwitch()+'<button class="iconbtn" id="themeBtn" title="'+t.theme+'" aria-label="'+t.theme+'" onclick="MPO.toggleTheme()">🌙</button></div></header>'+gameMenu();
 }
 function footer(){
   var t=T();
-  var fl=t.foot.map(function(l){return '<a href="'+l[0]+'">'+l[1]+'</a>';}).join(' · ');
-  return '<div id="toast-wrap"></div>'+
-   '<div id="ck"><p>'+t.ck+'<a href="'+t.priv+'">'+t.more+'</a></p>'+
+  var items=[['spiele.html',t.games],['daily.html',t.daily],[infoHref('wissen.html'),t.knowledge],[infoHref('faq.html'),'FAQ'],[infoHref('hilfe.html'),t.help],[infoHref('ueber-uns.html'),t.about],[infoHref('kontakt.html'),t.contact],[infoHref('impressum.html'),t.imprint],[infoHref('datenschutz.html'),t.privacy]];
+  var fl=items.map(function(l){return '<a href="'+l[0]+'">'+l[1]+'</a>';}).join(' · ');
+  return '<div id="toast-wrap" role="status" aria-live="polite" aria-atomic="true"></div>'+
+   '<div id="ck"><p>'+t.ck+'<a href="'+infoHref('datenschutz.html')+'">'+t.more+'</a></p>'+
    '<div class="ck-btns"><button id="ck-ok" onclick="MPO._ck(\'all\')">'+t.ckOk+'</button><button id="ck-no" onclick="MPO._ck(\'necessary\')">'+t.ckNo+'</button></div></div>'+
    '<footer class="site"><div>'+fl+'</div>'+
    '<div style="margin-top:3px">'+t.tag+'</div></footer>';
 }
+
 MPO._ck=function(v){store.s('cookie_consent',v);var c=document.getElementById('ck');if(c)c.style.display='none';};
 MPO.activeNav='';
 document.addEventListener('DOMContentLoaded',function(){
   document.body.insertAdjacentHTML('afterbegin',header(MPO.activeNav));
   document.body.insertAdjacentHTML('beforeend',footer());
+  var mc=document.querySelector('main');if(mc){if(!mc.id)mc.id='maincontent';mc.setAttribute('tabindex','-1');}
   var t=store.g('theme',null)|| (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   document.documentElement.setAttribute('data-theme',t);
   var b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
+  var bg=document.getElementById('burger'),gm=document.getElementById('gmenu'),hd=document.querySelector('header.site');
+  if(bg&&gm){
+    bg.addEventListener('click',function(e){e.stopPropagation();var open=gm.classList.toggle('open');bg.setAttribute('aria-expanded',open?'true':'false');if(open&&hd)gm.style.top=hd.offsetHeight+'px';});
+    document.addEventListener('click',function(e){if(gm.classList.contains('open')&&!gm.contains(e.target)&&e.target!==bg){gm.classList.remove('open');bg.setAttribute('aria-expanded','false');}});
+  }
   if(!store.g('cookie_consent',null)){var c=document.getElementById('ck');if(c)c.style.display='flex';}
   if('serviceWorker' in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}}catch(e){}}
   if(typeof window.initPage==='function')window.initPage();
 });
 })();
 </script>
-<script>MPO.activeNav='games';MPO.lang='en';MPO.slug='mathe-raetsel.html';MPO.bi=true;
-var lvl='medium',score=0,time=60,tid=null,answer=0,running=false;
-var RANGE={easy:[1,12],medium:[2,25],hard:[5,60]};
-function newQ(){var r=RANGE[lvl],a=r[0]+Math.floor(Math.random()*(r[1]-r[0])),b=r[0]+Math.floor(Math.random()*(r[1]-r[0])),ops=['+','−','×'],op=ops[Math.floor(Math.random()*(lvl==='easy'?2:3))];
-  if(op==='+'){answer=a+b;}else if(op==='−'){if(b>a){var t=a;a=b;b=t;}answer=a-b;}else{a=1+Math.floor(Math.random()*(lvl==='hard'?12:9));b=1+Math.floor(Math.random()*(lvl==='hard'?12:9));answer=a*b;}
-  document.getElementById('q').textContent=a+' '+op+' '+b+' = ?';document.getElementById('answer').value='';document.getElementById('answer').focus();}
-function tick(){time--;document.getElementById('time').textContent=time+'s';if(time<=0)endGame();}
-function startGame(){score=0;time=60;running=true;document.getElementById('score').textContent='Score: 0';document.getElementById('time').textContent='60s';document.getElementById('answer').disabled=false;document.getElementById('startbtn').style.display='none';document.getElementById('msg').textContent='';newQ();if(tid)clearInterval(tid);tid=setInterval(tick,1000);}
-function endGame(){running=false;clearInterval(tid);document.getElementById('answer').disabled=true;document.getElementById('q').textContent='Time’s up!';document.getElementById('startbtn').style.display='';document.getElementById('startbtn').textContent='▶ Again';if(score>0){var xp=MPO.recordWin('math',{xp:Math.min(120,20+score*4)});MPO.sound.ok();MPO.confetti();document.getElementById('msg').textContent='Result: '+score+' correct · +'+xp+' XP';}var best=MPO.store.g('math_best',0);if(score>best){MPO.store.s('math_best',score);document.getElementById('msg').textContent+=' · New best!';}}
-document.getElementById('answer').addEventListener('input',function(){if(!running)return;if(parseInt(this.value,10)===answer){score++;document.getElementById('score').textContent='Score: '+score;MPO.sound.click();newQ();}});
-document.querySelectorAll('[data-lvl]').forEach(function(b){b.onclick=function(){lvl=b.dataset.lvl;document.querySelectorAll('[data-lvl]').forEach(function(x){x.classList.toggle('primary',x===b);});};});
-document.getElementById('startbtn').onclick=startGame;
-window.initPage=function(){};
+<script>MPO.activeNav='games';MPO.lang='de';MPO.slug='kakuro.html';MPO.langs=["de"];var KAK={"easy":[{"R":5,"C":5,"g":[[{"b":1},{"c":1,"r":0,"d":12},{"c":1,"r":0,"d":21},{"b":1},{"b":1}],[{"c":1,"r":14,"d":0},{"w":1,"s":5},{"w":1,"s":9},{"c":1,"r":0,"d":8},{"b":1}],[{"c":1,"r":16,"d":0},{"w":1,"s":7},{"w":1,"s":8},{"w":1,"s":1},{"c":1,"r":0,"d":16}],[{"b":1},{"c":1,"r":14,"d":0},{"w":1,"s":4},{"w":1,"s":3},{"w":1,"s":7}],[{"b":1},{"b":1},{"c":1,"r":13,"d":0},{"w":1,"s":4},{"w":1,"s":9}]]},{"R":5,"C":5,"g":[[{"b":1},{"c":1,"r":0,"d":12},{"c":1,"r":0,"d":10},{"b":1},{"b":1}],[{"c":1,"r":9,"d":0},{"w":1,"s":8},{"w":1,"s":1},{"c":1,"r":0,"d":16},{"b":1}],[{"c":1,"r":12,"d":0},{"w":1,"s":4},{"w":1,"s":3},{"w":1,"s":5},{"c":1,"r":0,"d":12}],[{"b":1},{"c":1,"r":23,"d":0},{"w":1,"s":6},{"w":1,"s":9},{"w":1,"s":8}],[{"b":1},{"b":1},{"c":1,"r":6,"d":0},{"w":1,"s":2},{"w":1,"s":4}]]},{"R":5,"C":5,"g":[[{"b":1},{"c":1,"r":0,"d":7},{"c":1,"r":0,"d":23},{"b":1},{"b":1}],[{"c":1,"r":10,"d":0},{"w":1,"s":4},{"w":1,"s":6},{"c":1,"r":0,"d":24},{"b":1}],[{"c":1,"r":20,"d":0},{"w":1,"s":3},{"w":1,"s":9},{"w":1,"s":8},{"c":1,"r":0,"d":9}],[{"b":1},{"c":1,"r":17,"d":0},{"w":1,"s":8},{"w":1,"s":7},{"w":1,"s":2}],[{"b":1},{"b":1},{"c":1,"r":16,"d":0},{"w":1,"s":9},{"w":1,"s":7}]]},{"R":5,"C":5,"g":[[{"b":1},{"c":1,"r":0,"d":7},{"c":1,"r":0,"d":21},{"b":1},{"b":1}],[{"c":1,"r":12,"d":0},{"w":1,"s":3},{"w":1,"s":9},{"c":1,"r":0,"d":13},{"b":1}],[{"c":1,"r":21,"d":0},{"w":1,"s":4},{"w":1,"s":8},{"w":1,"s":9},{"c":1,"r":0,"d":17}],[{"b":1},{"c":1,"r":14,"d":0},{"w":1,"s":4},{"w":1,"s":1},{"w":1,"s":9}],[{"b":1},{"b":1},{"c":1,"r":11,"d":0},{"w":1,"s":3},{"w":1,"s":8}]]},{"R":5,"C":5,"g":[[{"b":1},{"c":1,"r":0,"d":6},{"c":1,"r":0,"d":20},{"b":1},{"b":1}],[{"c":1,"r":13,"d":0},{"w":1,"s":4},{"w":1,"s":9},{"c":1,"r":0,"d":17},{"b":1}],[{"c":1,"r":18,"d":0},{"w":1,"s":2},{"w":1,"s":7},{"w":1,"s":9},{"c":1,"r":0,"d":11}],[{"b":1},{"c":1,"r":7,"d":0},{"w":1,"s":4},{"w":1,"s":1},{"w":1,"s":2}],[{"b":1},{"b":1},{"c":1,"r":16,"d":0},{"w":1,"s":7},{"w":1,"s":9}]]},{"R":5,"C":5,"g":[[{"b":1},{"c":1,"r":0,"d":3},{"c":1,"r":0,"d":19},{"b":1},{"b":1}],[{"c":1,"r":7,"d":0},{"w":1,"s":1},{"w":1,"s":6},{"c":1,"r":0,"d":22},{"b":1}],[{"c":1,"r":13,"d":0},{"w":1,"s":2},{"w":1,"s":5},{"w":1,"s":6},{"c":1,"r":0,"d":5}],[{"b":1},{"c":1,"r":21,"d":0},{"w":1,"s":8},{"w":1,"s":9},{"w":1,"s":4}],[{"b":1},{"b":1},{"c":1,"r":8,"d":0},{"w":1,"s":7},{"w":1,"s":1}]]}],"medium":[{"R":6,"C":6,"g":[[{"b":1},{"c":1,"r":0,"d":14},{"c":1,"r":0,"d":5},{"c":1,"r":0,"d":21},{"b":1},{"b":1}],[{"c":1,"r":21,"d":0},{"w":1,"s":9},{"w":1,"s":4},{"w":1,"s":8},{"b":1},{"b":1}],[{"c":1,"r":10,"d":0},{"w":1,"s":5},{"w":1,"s":1},{"w":1,"s":4},{"c":1,"r":0,"d":8},{"c":1,"r":0,"d":16}],[{"b":1},{"b":1},{"c":1,"r":21,"d":16},{"w":1,"s":5},{"w":1,"s":7},{"w":1,"s":9}],[{"b":1},{"c":1,"r":20,"d":0},{"w":1,"s":9},{"w":1,"s":3},{"w":1,"s":1},{"w":1,"s":7}],[{"b":1},{"c":1,"r":8,"d":0},{"w":1,"s":7},{"w":1,"s":1},{"b":1},{"b":1}]]},{"R":6,"C":6,"g":[[{"b":1},{"c":1,"r":0,"d":12},{"c":1,"r":0,"d":16},{"c":1,"r":0,"d":23},{"b":1},{"b":1}],[{"c":1,"r":17,"d":0},{"w":1,"s":7},{"w":1,"s":9},{"w":1,"s":1},{"b":1},{"b":1}],[{"c":1,"r":15,"d":0},{"w":1,"s":5},{"w":1,"s":7},{"w":1,"s":3},{"c":1,"r":0,"d":10},{"c":1,"r":0,"d":9}],[{"b":1},{"b":1},{"c":1,"r":7,"d":14},{"w":1,"s":4},{"w":1,"s":1},{"w":1,"s":2}],[{"b":1},{"c":1,"r":29,"d":0},{"w":1,"s":5},{"w":1,"s":8},{"w":1,"s":9},{"w":1,"s":7}],[{"b":1},{"c":1,"r":16,"d":0},{"w":1,"s":9},{"w":1,"s":7},{"b":1},{"b":1}]]},{"R":6,"C":6,"g":[[{"b":1},{"c":1,"r":0,"d":7},{"c":1,"r":0,"d":10},{"c":1,"r":0,"d":30},{"b":1},{"b":1}],[{"c":1,"r":19,"d":0},{"w":1,"s":2},{"w":1,"s":9},{"w":1,"s":8},{"b":1},{"b":1}],[{"c":1,"r":8,"d":0},{"w":1,"s":5},{"w":1,"s":1},{"w":1,"s":2},{"c":1,"r":0,"d":16},{"c":1,"r":0,"d":5}],[{"b":1},{"b":1},{"c":1,"r":12,"d":5},{"w":1,"s":4},{"w":1,"s":7},{"w":1,"s":1}],[{"b":1},{"c":1,"r":23,"d":0},{"w":1,"s":3},{"w":1,"s":7},{"w":1,"s":9},{"w":1,"s":4}],[{"b":1},{"c":1,"r":11,"d":0},{"w":1,"s":2},{"w":1,"s":9},{"b":1},{"b":1}]]},{"R":6,"C":6,"g":[[{"b":1},{"b":1},{"c":1,"r":0,"d":22},{"c":1,"r":0,"d":17},{"c":1,"r":0,"d":19},{"b":1}],[{"b":1},{"c":1,"r":11,"d":10},{"w":1,"s":2},{"w":1,"s":8},{"w":1,"s":1},{"b":1}],[{"c":1,"r":29,"d":0},{"w":1,"s":5},{"w":1,"s":8},{"w":1,"s":9},{"w":1,"s":7},{"c":1,"r":0,"d":17}],[{"c":1,"r":7,"d":0},{"w":1,"s":2},{"w":1,"s":5},{"c":1,"r":14,"d":16},{"w":1,"s":5},{"w":1,"s":9}],[{"c":1,"r":31,"d":0},{"w":1,"s":3},{"w":1,"s":7},{"w":1,"s":9},{"w":1,"s":4},{"w":1,"s":8}],[{"b":1},{"b":1},{"c":1,"r":9,"d":0},{"w":1,"s":7},{"w":1,"s":2},{"b":1}]]}]};
+
+var diff='easy',pi=0,P=null,cur=-1,grid=[];
+function pick(){var arr=KAK[diff];pi=Math.floor(Math.random()*arr.length);P=JSON.parse(JSON.stringify(arr[pi]));}
+function klabel(r,c){var v=P.g[r][c].v;return 'Zeile '+(r+1)+', Spalte '+(c+1)+', '+(v?('Wert '+v):'leer');}
+function render(){
+  var el=document.getElementById('kgrid');el.style.gridTemplateColumns='repeat('+P.C+',1fr)';el.setAttribute('role','grid');el.setAttribute('aria-label','Kakuro');
+  var html='';grid=[];var first=true;
+  for(var r=0;r<P.R;r++){for(var c=0;c<P.C;c++){var cell=P.g[r][c];var id='k_'+r+'_'+c;
+    if(cell.w){html+='<div class="kak-cell kak-white" id="'+id+'" role="gridcell" tabindex="'+(first?'0':'-1')+'" aria-label="'+klabel(r,c)+'" data-r="'+r+'" data-c="'+c+'">'+(cell.v||'')+'</div>';first=false;}
+    else if(cell.c){var kr=cell.r?('<span class="kr">'+cell.r+'</span>'):'';var kd=cell.d?('<span class="kd">'+cell.d+'</span>'):'';html+='<div class="kak-cell kak-clue" role="gridcell" aria-hidden="true">'+kr+kd+'</div>';}
+    else{html+='<div class="kak-cell kak-black" role="gridcell" aria-hidden="true"></div>';}
+  }}
+  el.innerHTML=html;cur=-1;
+  el.querySelectorAll('.kak-white').forEach(function(d){d.addEventListener('click',function(){select(d);});d.addEventListener('focus',function(){if(cur!==d)select(d);});});
+}
+function select(d){document.querySelectorAll('.kak-white').forEach(function(x){x.classList.remove('sel');x.tabIndex=-1;});d.classList.add('sel');d.tabIndex=0;cur=d;}
+function moveSel(dr,dc){if(!cur||cur===-1)return;var r=+cur.dataset.r+dr,c=+cur.dataset.c+dc;while(r>=0&&r<P.R&&c>=0&&c<P.C){if(P.g[r][c].w){var t=document.getElementById('k_'+r+'_'+c);select(t);t.focus();return;}r+=dr;c+=dc;}}
+function setVal(v){
+  if(!cur||cur===-1){MPO.toast('☝️','Feld wählen','Tippe zuerst ein weißes Feld an.');return;}
+  var r=+cur.dataset.r,c=+cur.dataset.c;P.g[r][c].v=v;cur.textContent=v||'';cur.setAttribute('aria-label',klabel(r,c));validate();
+}
+function runsFor(){ // alle Summen-Reihen als Listen von [r,c]
+  var R=P.R,C=P.C,hr=[],vr=[];
+  for(var r=0;r<R;r++){var run=[];for(var c=0;c<=C;c++){var w=c<C&&P.g[r][c].w;if(w)run.push([r,c]);else{if(run.length)hr.push(run);run=[];}}}
+  for(var c=0;c<C;c++){var run=[];for(var r=0;r<=R;r++){var w=r<R&&P.g[r][c].w;if(w)run.push([r,c]);else{if(run.length)vr.push(run);run=[];}}}
+  return {h:hr,v:vr};
+}
+function clueSum(run,dir){ // Hinweis-Summe links/oben der Reihe
+  var r=run[0][0],c=run[0][1];return dir==='h'?P.g[r][c-1].r:P.g[r-1][c].d;
+}
+function validate(){
+  document.querySelectorAll('.kak-white').forEach(function(x){x.classList.remove('bad','done');});
+  var rs=runsFor(),allFilled=true,allOk=true;
+  function checkRun(run,dir){
+    var sum=0,seen={},dup=false,full=true;
+    run.forEach(function(p){var v=P.g[p[0]][p[1]].v;if(!v){full=false;allFilled=false;}else{sum+=v;if(seen[v])dup=true;seen[v]=1;}});
+    var target=clueSum(run,dir);
+    if(dup||(full&&sum!==target)){allOk=false;run.forEach(function(p){if(P.g[p[0]][p[1]].v)document.getElementById('k_'+p[0]+'_'+p[1]).classList.add('bad');});}
+    return full&&!dup&&sum===target;
+  }
+  var ok=true;rs.h.forEach(function(run){if(!checkRun(run,'h'))ok=false;});rs.v.forEach(function(run){if(!checkRun(run,'v'))ok=false;});
+  var msg=document.getElementById('kmsg');
+  if(allFilled&&ok){document.querySelectorAll('.kak-white').forEach(function(x){x.classList.add('done');});msg.textContent='🎉 Gelöst!';MPO.confetti();MPO.recordWin('brain',{xp:diff==='medium'?60:40});}
+  else if(!allOk){msg.textContent='';}
+  else{msg.textContent='';}
+}
+function hint(){
+  // ein leeres (oder falsches) Feld mit der richtigen Ziffer füllen
+  var empties=[];for(var r=0;r<P.R;r++)for(var c=0;c<P.C;c++){var cell=P.g[r][c];if(cell.w&&cell.v!==cell.s)empties.push([r,c]);}
+  if(!empties.length)return;var p=empties[Math.floor(Math.random()*empties.length)];var cell=P.g[p[0]][p[1]];cell.v=cell.s;
+  var d=document.getElementById('k_'+p[0]+'_'+p[1]);d.textContent=cell.s;validate();
+}
+function newGame(){pick();render();document.getElementById('kmsg').textContent='';}
+function buildPad(){
+  var pad=document.getElementById('kpad');var h='';for(var i=1;i<=9;i++)h+='<button data-v="'+i+'">'+i+'</button>';h+='<button class="era" data-v="0">⌫ Löschen</button>';pad.innerHTML=h;
+  pad.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setVal(+b.dataset.v);});});
+}
+function setDiff(d){diff=d;document.getElementById('mEasy').classList.toggle('primary',d==='easy');document.getElementById('mMed').classList.toggle('primary',d==='medium');newGame();}
+window.initPage=function(){
+  buildPad();
+  document.getElementById('mEasy').onclick=function(){setDiff('easy');};
+  document.getElementById('mMed').onclick=function(){setDiff('medium');};
+  document.getElementById('mNew').onclick=newGame;
+  document.getElementById('mHint').onclick=hint;
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'){moveSel(-1,0);e.preventDefault();}
+    else if(e.key==='ArrowDown'){moveSel(1,0);e.preventDefault();}
+    else if(e.key==='ArrowLeft'){moveSel(0,-1);e.preventDefault();}
+    else if(e.key==='ArrowRight'){moveSel(0,1);e.preventDefault();}
+    else if(cur&&cur!==-1){if(e.key>='1'&&e.key<='9'){setVal(+e.key);}else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0'){setVal(0);}}
+  });
+  newGame();
+};
 </script>
 </body>
 </html>

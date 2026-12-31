@@ -62,6 +62,13 @@ header.site nav a.active{color:var(--primary);background:var(--primary-soft)}
 .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
   color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.05rem;transition:.15s}
 .iconbtn:hover{background:var(--primary-soft);transform:translateY(-1px)}
+.burger{display:none}
+#gmenu{display:none;position:fixed;top:56px;left:0;right:0;max-height:74vh;overflow-y:auto;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:95;padding:12px}
+#gmenu.open{display:block}
+.gm-inner{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:680px;margin:0 auto}
+#gmenu a{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:.88rem;font-weight:600;line-height:1.2}
+#gmenu a:hover{background:var(--primary-soft);text-decoration:none}
+.gm-ico{font-size:1.15rem;flex:none}
 /* layout */
 main{max-width:1060px;margin:30px auto;padding:0 18px}
 main.narrow{max-width:780px}
@@ -158,7 +165,7 @@ main.narrow{max-width:780px}
 .cwclues li.active{color:var(--primary);font-weight:700}
 /* memory */
 .memg{display:grid;gap:9px;width:min(92vw,460px)}
-.memc{aspect-ratio:1;border-radius:11px;background:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:transparent;transition:transform .25s;user-select:none}
+.memc{aspect-ratio:1;border-radius:11px;background:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:transparent;transition:transform .25s;user-select:none;border:none;padding:0;font-family:inherit;appearance:none}
 .memc.up{background:var(--surface);border:1px solid var(--border);color:var(--text)}
 .memc.matched{background:rgba(16,185,129,.15);border:1px solid var(--success);color:var(--text)}
 /* hangman */
@@ -226,8 +233,17 @@ footer.site a{color:var(--muted);margin:0 5px}footer.site a:hover{color:var(--pr
 .ck-btns{display:flex;gap:8px}
 #ck button{padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-family:'Sora',sans-serif;font-weight:700;font-size:.8rem}
 #ck-ok{background:var(--primary);color:#fff}#ck-no{background:transparent;color:#cbd5e1;border:1px solid #475569}
-:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+.skip{position:fixed;top:-100px;left:8px;background:var(--primary);color:#fff;padding:10px 16px;border-radius:9px;z-index:2000;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
 @media(max-width:600px){header.site nav{order:3;width:100%;justify-content:center}.htools{margin-left:auto}.hero h1{font-size:1.6rem}}
+@media(max-width:768px){
+  footer.site{position:static;margin-top:34px}
+  body{padding-bottom:26px}
+  header.site nav{display:none}
+  .burger{display:flex}
+}
 </style>
 </head>
 <body>
@@ -396,7 +412,7 @@ function toast(ico,title,desc){var w=document.getElementById('toast-wrap');if(!w
   el.innerHTML='<div class="ti">'+ico+'</div><div><div class="tt">'+title+'</div><div class="td">'+desc+'</div></div>';
   w.appendChild(el);setTimeout(function(){el.style.opacity='0';setTimeout(function(){el.remove();},300);},3600);}
 MPO.toast=toast;
-function confetti(){var box=document.createElement('div');box.className='confetti';document.body.appendChild(box);
+function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var box=document.createElement('div');box.className='confetti';document.body.appendChild(box);
   var cols=['#6366F1','#F59E0B','#10B981','#EF4444','#0EA5E9'];
   for(var i=0;i<70;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'vw';
     p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.4)+'s';
@@ -447,6 +463,7 @@ var CH={
  ar:{games:'الألعاب',daily:'يومي',theme:'فاتح/داكن',ck:'نستخدم ملفات تعريف الارتباط للإعلانات (Google AdSense). يتم حفظ التقدم محليًا فقط. ',more:'اعرف المزيد',ckOk:'قبول الكل',ckNo:'الضرورية فقط',knowledge:'المعرفة',help:'مساعدة',about:'من نحن',contact:'اتصل بنا',imprint:'بيانات الناشر',privacy:'الخصوصية',tag:'© 2025 mypuzzleonline.com · بدون حساب · العب مجانًا'},
  zh:{games:'游戏',daily:'每日',theme:'浅色/深色',ck:'我们使用 Cookie 投放广告（Google AdSense）。游戏进度仅保存在本地。',more:'了解更多',ckOk:'全部接受',ckNo:'仅必要',knowledge:'知识',help:'帮助',about:'关于我们',contact:'联系我们',imprint:'法律声明',privacy:'隐私',tag:'© 2025 mypuzzleonline.com · 无需账户 · 免费畅玩'}
 };
+var MENU={"de": [["sudoku.html", "🔢", "Sudoku"], ["kreuzwort.html", "✏️", "Kreuzworträtsel"], ["wortsuche.html", "🔍", "Wortsuche"], ["wort-scramble.html", "🌀", "Word Scramble"], ["hangman.html", "🪢", "Hangman"], ["memory.html", "🃏", "Memory"], ["anagramme.html", "🔤", "Anagramme"], ["zahlenfolgen.html", "➗", "Zahlenfolgen"], ["mathe-raetsel.html", "🧮", "Mathe-Rätsel"], ["muster-erkennung.html", "🧷", "Muster-Erkennung"], ["trivia-quiz.html", "❓", "Trivia-Quiz"], ["denksport.html", "🧠", "Denksport"], ["logik-raster.html", "🔲", "Logik-Raster"], ["kakuro.html", "➕", "Kakuro"], ["spot-the-difference.html", "🔎", "Fehlersuche"], ["zahlenfusion.html", "🟧", "Zahlenfusion"], ["wort-des-tages.html", "🟩", "Wort des Tages"], ["nonogramme.html", "🖼️", "Nonogramme"]], "en": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Number Fusion"], ["nonogramme.html", "🖼️", "Nonograms"], ["zahlenfolgen.html", "➗", "Number Sequences"], ["mathe-raetsel.html", "🧮", "Math Challenge"], ["muster-erkennung.html", "🧷", "Pattern Recognition"], ["memory.html", "🃏", "Memory"]], "fr": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusion de nombres"], ["nonogramme.html", "🖼️", "Nonogrammes"], ["zahlenfolgen.html", "➗", "Suites de nombres"], ["mathe-raetsel.html", "🧮", "Défi mathématique"], ["muster-erkennung.html", "🧷", "Reconnaissance de motifs"], ["memory.html", "🃏", "Memory"]], "es": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusión de números"], ["nonogramme.html", "🖼️", "Nonogramas"], ["zahlenfolgen.html", "➗", "Secuencias numéricas"], ["mathe-raetsel.html", "🧮", "Reto matemático"], ["muster-erkennung.html", "🧷", "Reconocimiento de patrones"], ["memory.html", "🃏", "Memoria"]], "it": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusione di numeri"], ["nonogramme.html", "🖼️", "Nonogrammi"], ["zahlenfolgen.html", "➗", "Sequenze numeriche"], ["mathe-raetsel.html", "🧮", "Sfida matematica"], ["muster-erkennung.html", "🧷", "Riconoscimento di schemi"], ["memory.html", "🃏", "Memory"]], "pt": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fusão de números"], ["nonogramme.html", "🖼️", "Nonogramas"], ["zahlenfolgen.html", "➗", "Sequências numéricas"], ["mathe-raetsel.html", "🧮", "Desafio matemático"], ["muster-erkennung.html", "🧷", "Reconhecimento de padrões"], ["memory.html", "🃏", "Memória"]], "nl": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Getallenfusie"], ["nonogramme.html", "🖼️", "Nonogrammen"], ["zahlenfolgen.html", "➗", "Getallenreeksen"], ["mathe-raetsel.html", "🧮", "Rekenuitdaging"], ["muster-erkennung.html", "🧷", "Patroonherkenning"], ["memory.html", "🃏", "Memory"]], "pl": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Fuzja liczb"], ["nonogramme.html", "🖼️", "Nonogramy"], ["zahlenfolgen.html", "➗", "Ciągi liczbowe"], ["mathe-raetsel.html", "🧮", "Wyzwanie matematyczne"], ["muster-erkennung.html", "🧷", "Rozpoznawanie wzorów"], ["memory.html", "🃏", "Memory"]], "tr": [["sudoku.html", "🔢", "Sudoku"], ["zahlenfusion.html", "🟧", "Sayı Birleştirme"], ["nonogramme.html", "🖼️", "Nonogramlar"], ["zahlenfolgen.html", "➗", "Sayı Dizileri"], ["mathe-raetsel.html", "🧮", "Matematik Yarışı"], ["muster-erkennung.html", "🧷", "Desen Tanıma"], ["memory.html", "🃏", "Hafıza"]], "ar": [["sudoku.html", "🔢", "سودوكو"], ["zahlenfusion.html", "🟧", "دمج الأرقام"], ["nonogramme.html", "🖼️", "نونوغرام"], ["zahlenfolgen.html", "➗", "متتاليات عددية"], ["mathe-raetsel.html", "🧮", "تحدٍّ رياضي"], ["muster-erkennung.html", "🧷", "تمييز الأنماط"], ["memory.html", "🃏", "ذاكرة"]], "zh": [["sudoku.html", "🔢", "数独"], ["zahlenfusion.html", "🟧", "数字融合"], ["nonogramme.html", "🖼️", "数织"], ["zahlenfolgen.html", "➗", "数列"], ["mathe-raetsel.html", "🧮", "数学挑战"], ["muster-erkennung.html", "🧷", "规律识别"], ["memory.html", "🃏", "记忆翻牌"]]};
 function T(){return CH[MPO.lang]||CH.de;}
 function infoHref(p){if(MPO.lang==='de')return p;if((LOCALINFO[MPO.lang]||[]).indexOf(p)>=0)return p;return '../'+p;}
 function langSwitch(){
@@ -455,17 +472,24 @@ function langSwitch(){
   var opts=ls.map(function(L){var href=(cur==='de'?'':'../')+(L==='de'?'':L+'/')+MPO.slug;return '<option value="'+href+'"'+(L===cur?' selected':'')+'>'+(FLAG[L]||'')+' '+(NAME[L]||L)+'</option>';}).join('');
   return '<select class="langsel" aria-label="Language" onchange="if(this.value)location.href=this.value" style="font-family:inherit;font-size:.74rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 6px;cursor:pointer;max-width:160px">'+opts+'</select>';
 }
+var SKIP={de:'Zum Inhalt springen',en:'Skip to content',fr:'Aller au contenu',es:'Saltar al contenido',it:'Vai al contenuto',pt:'Saltar para o conteúdo',nl:'Naar inhoud',pl:'Przejdź do treści',tr:'İçeriğe geç',ar:'تخطَّ إلى المحتوى',zh:'跳到内容'};
+function gameMenu(){
+  var t=T();var list=MENU[MPO.lang]||MENU.de;
+  var head=[['spiele.html','🎮',t.games],['daily.html','📅',t.daily]];
+  var items=head.concat(list).map(function(g){return '<a href="'+g[0]+'"><span class="gm-ico" aria-hidden="true">'+g[1]+'</span>'+g[2]+'</a>';}).join('');
+  return '<div id="gmenu" role="navigation" aria-label="'+t.games+'"><div class="gm-inner">'+items+'</div></div>';
+}
 function header(active){
-  var t=T();
+  var t=T();var sk=SKIP[MPO.lang]||SKIP.de;
   var links=[['spiele.html',t.games,'games'],['daily.html',t.daily,'daily']];
   var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(active===l[2]?' class="active"':'')+'>'+l[1]+'</a>';}).join('');
-  return '<header class="site"><a href="index.html" class="logo">🧩 my<b>puzzle</b>online</a><nav>'+nav+'</nav><div class="htools">'+langSwitch()+'<button class="iconbtn" id="themeBtn" title="'+t.theme+'" onclick="MPO.toggleTheme()">🌙</button></div></header>';
+  return '<a href="#maincontent" class="skip">'+sk+'</a><header class="site"><a href="index.html" class="logo">🧩 my<b>puzzle</b>online</a><nav>'+nav+'</nav><div class="htools"><button class="iconbtn burger" id="burger" aria-label="'+t.games+'" aria-haspopup="true" aria-controls="gmenu" aria-expanded="false">☰</button>'+langSwitch()+'<button class="iconbtn" id="themeBtn" title="'+t.theme+'" aria-label="'+t.theme+'" onclick="MPO.toggleTheme()">🌙</button></div></header>'+gameMenu();
 }
 function footer(){
   var t=T();
   var items=[['spiele.html',t.games],['daily.html',t.daily],[infoHref('wissen.html'),t.knowledge],[infoHref('faq.html'),'FAQ'],[infoHref('hilfe.html'),t.help],[infoHref('ueber-uns.html'),t.about],[infoHref('kontakt.html'),t.contact],[infoHref('impressum.html'),t.imprint],[infoHref('datenschutz.html'),t.privacy]];
   var fl=items.map(function(l){return '<a href="'+l[0]+'">'+l[1]+'</a>';}).join(' · ');
-  return '<div id="toast-wrap"></div>'+
+  return '<div id="toast-wrap" role="status" aria-live="polite" aria-atomic="true"></div>'+
    '<div id="ck"><p>'+t.ck+'<a href="'+infoHref('datenschutz.html')+'">'+t.more+'</a></p>'+
    '<div class="ck-btns"><button id="ck-ok" onclick="MPO._ck(\'all\')">'+t.ckOk+'</button><button id="ck-no" onclick="MPO._ck(\'necessary\')">'+t.ckNo+'</button></div></div>'+
    '<footer class="site"><div>'+fl+'</div>'+
@@ -477,9 +501,15 @@ MPO.activeNav='';
 document.addEventListener('DOMContentLoaded',function(){
   document.body.insertAdjacentHTML('afterbegin',header(MPO.activeNav));
   document.body.insertAdjacentHTML('beforeend',footer());
+  var mc=document.querySelector('main');if(mc){if(!mc.id)mc.id='maincontent';mc.setAttribute('tabindex','-1');}
   var t=store.g('theme',null)|| (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   document.documentElement.setAttribute('data-theme',t);
   var b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
+  var bg=document.getElementById('burger'),gm=document.getElementById('gmenu'),hd=document.querySelector('header.site');
+  if(bg&&gm){
+    bg.addEventListener('click',function(e){e.stopPropagation();var open=gm.classList.toggle('open');bg.setAttribute('aria-expanded',open?'true':'false');if(open&&hd)gm.style.top=hd.offsetHeight+'px';});
+    document.addEventListener('click',function(e){if(gm.classList.contains('open')&&!gm.contains(e.target)&&e.target!==bg){gm.classList.remove('open');bg.setAttribute('aria-expanded','false');}});
+  }
   if(!store.g('cookie_consent',null)){var c=document.getElementById('ck');if(c)c.style.display='flex';}
   if('serviceWorker' in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}}catch(e){}}
   if(typeof window.initPage==='function')window.initPage();
@@ -517,10 +547,11 @@ function nums(){var a=[];for(var i=1;i<=N;i++)a.push(i);return a;}
 function fill(b,rng){for(var p=0;p<N*N;p++){if(b[p]===0){var r=Math.floor(p/N),c=p%N,ns=shuffle(nums(),rng);for(var k=0;k<ns.length;k++){var n=ns[k];if(canPlace(b,r,c,n)){b[p]=n;if(fill(b,rng))return true;b[p]=0;}}return false;}}return true;}
 function countSol(b,lim){for(var p=0;p<N*N;p++){if(b[p]===0){var r=Math.floor(p/N),c=p%N,cnt=0;for(var n=1;n<=N;n++){if(canPlace(b,r,c,n)){b[p]=n;cnt+=countSol(b,lim-cnt);b[p]=0;if(cnt>=lim)break;}}return cnt;}}return 1;}
 function gen(holes,rng){var b=new Array(N*N).fill(0);fill(b,rng);var sol=b.slice();var cells=shuffle(Array.from({length:N*N},function(_,i){return i;}),rng),rem=0;for(var i=0;i<cells.length&&rem<holes;i++){var p=cells[i];if(b[p]===0)continue;var bak=b[p];b[p]=0;if(countSol(b.slice(),2)!==1)b[p]=bak;else rem++;}return {puzzle:b,solution:sol};}
-function buildNumpad(){var h='';for(var n=1;n<=N;n++)h+='<button data-n="'+n+'">'+n+'</button>';h+='<button data-n="0">⌫</button>';numpad.style.gridTemplateColumns='repeat('+(N===6?4:5)+',1fr)';numpad.innerHTML=h;numpad.querySelectorAll('button').forEach(function(b){b.onclick=function(){place(parseInt(b.dataset.n,10));};});}
+function buildNumpad(){var h='';for(var n=1;n<=N;n++)h+='<button data-n="'+n+'">'+n+'</button>';h+='<button data-n="0" aria-label="Löschen">⌫</button>';numpad.style.gridTemplateColumns='repeat('+(N===6?4:5)+',1fr)';numpad.innerHTML=h;numpad.querySelectorAll('button').forEach(function(b){b.onclick=function(){place(parseInt(b.dataset.n,10));};});}
 function cellClasses(r,c){var cl='c';if((c+1)%BW===0&&c<N-1)cl+=' br';if((r+1)%BH===0&&r<N-1)cl+=' bb';if(DIAG&&(r===c||r+c===N-1))cl+=' diag';if(HYPER&&inHyper(r,c))cl+=' hyper';return cl;}
-function render(){board.style.gridTemplateColumns='repeat('+N+',1fr)';var h='';for(var r=0;r<N;r++)for(var c=0;c<N;c++){var p=r*N+c;h+='<div class="'+cellClasses(r,c)+(given[p]?' given':'')+'" data-p="'+p+'" tabindex="0"></div>';}board.innerHTML=h;board.querySelectorAll('.c').forEach(function(cell){cell.onclick=function(){sel=parseInt(cell.dataset.p,10);paint();};});paint();}
-function paint(){var sv=sel>=0?puzzle[sel]:0,filled=0;board.querySelectorAll('.c').forEach(function(cell){var p=parseInt(cell.dataset.p,10),v=puzzle[p],r=Math.floor(p/N),c=p%N;cell.className=cellClasses(r,c)+(given[p]?' given':'');if(p===sel)cell.classList.add('sel');else if(sel>=0){var sr=Math.floor(sel/N),sc=sel%N;if(r===sr||c===sc||(Math.floor(r/BH)===Math.floor(sr/BH)&&Math.floor(c/BW)===Math.floor(sc/BW)))cell.classList.add('peer');}if(v&&sv&&v===sv&&p!==sel)cell.classList.add('same');if(v){cell.textContent=v;filled++;}else if(notes[p]&&notes[p].size){var ns='<div class="nt">';for(var n=1;n<=9;n++)ns+='<span>'+(notes[p].has(n)?n:'')+'</span>';ns+='</div>';cell.innerHTML=ns;}else cell.textContent='';});document.getElementById('prog').textContent=Math.round(filled/(N*N)*100)+'%';}
+function render(){board.setAttribute('role','grid');board.setAttribute('aria-label','Sudoku '+N+'×'+N);board.style.gridTemplateColumns='repeat('+N+',1fr)';var h='';for(var r=0;r<N;r++)for(var c=0;c<N;c++){var p=r*N+c;h+='<div class="'+cellClasses(r,c)+(given[p]?' given':'')+'" data-p="'+p+'" role="gridcell" tabindex="'+(p===0?'0':'-1')+'"></div>';}board.innerHTML=h;board.querySelectorAll('.c').forEach(function(cell){cell.onclick=function(){focusCell(parseInt(cell.dataset.p,10));};cell.onfocus=function(){var p=parseInt(cell.dataset.p,10);if(p!==sel){sel=p;paint();}};});paint();}
+function focusCell(p){sel=p;paint();var cel=board.querySelector('[data-p="'+p+'"]');if(cel)cel.focus();}
+function paint(){var sv=sel>=0?puzzle[sel]:0,filled=0;board.querySelectorAll('.c').forEach(function(cell){var p=parseInt(cell.dataset.p,10),v=puzzle[p],r=Math.floor(p/N),c=p%N;cell.className=cellClasses(r,c)+(given[p]?' given':'');if(p===sel)cell.classList.add('sel');else if(sel>=0){var sr=Math.floor(sel/N),sc=sel%N;if(r===sr||c===sc||(Math.floor(r/BH)===Math.floor(sr/BH)&&Math.floor(c/BW)===Math.floor(sc/BW)))cell.classList.add('peer');}if(v&&sv&&v===sv&&p!==sel)cell.classList.add('same');if(v){cell.textContent=v;filled++;}else if(notes[p]&&notes[p].size){var ns='<div class="nt">';for(var n=1;n<=9;n++)ns+='<span>'+(notes[p].has(n)?n:'')+'</span>';ns+='</div>';cell.innerHTML=ns;}else cell.textContent='';cell.setAttribute('tabindex',(p===(sel>=0?sel:0))?'0':'-1');if(p===sel){cell.setAttribute('aria-selected','true');}else{cell.removeAttribute('aria-selected');}cell.setAttribute('aria-label','Zeile '+(r+1)+', Spalte '+(c+1)+', '+(v?('Wert '+v):'leer')+(given[p]?', vorgegeben':''));});document.getElementById('prog').textContent=Math.round(filled/(N*N)*100)+'%';}
 function place(n){if(sel<0||given[sel]||solved)return;if(n===0){puzzle[sel]=0;if(notes[sel])notes[sel].clear();paint();return;}if(n>N)return;if(nm){if(puzzle[sel])return;if(!notes[sel])notes[sel]=new Set();notes[sel].has(n)?notes[sel].delete(n):notes[sel].add(n);paint();return;}puzzle[sel]=n;if(notes[sel])notes[sel].clear();if(n!==solution[sel]){errors++;document.getElementById('errs').textContent='Hata: '+errors+'/3';MPO.sound.err();var cel=board.querySelector('[data-p="'+sel+'"]');paint();if(cel)cel.classList.add('err');if(errors>=3)gameOver();return;}MPO.sound.click();paint();checkWin();}
 function gameOver(){solved=true;stop();document.getElementById('wb').textContent='💥';document.getElementById('wt').textContent='Game Over';document.getElementById('wx').textContent='3 Fehler erreicht. Versuch es erneut!';document.getElementById('win').classList.add('show');}
 function checkWin(){for(var p=0;p<N*N;p++)if(puzzle[p]!==solution[p])return;solved=true;stop();var xp=MPO.recordWin('sudoku',{xp:XPV[diff],difficulty:diff,noMistakes:errors===0,timeSec:sec});MPO.sound.ok();MPO.confetti();document.getElementById('wb').textContent='🎉';document.getElementById('wt').textContent='Çözüldü!';document.getElementById('wx').textContent=VAR[variant].label+' · '+lab(diff)+' · Süre '+fmt(sec)+' · +'+xp+' XP';document.getElementById('win').classList.add('show');}
@@ -540,7 +571,7 @@ document.getElementById('bn').onclick=function(){nm=!nm;this.textContent='📝 N
 document.getElementById('be').onclick=function(){place(0);};
 document.getElementById('bnew').onclick=function(){newGame();};
 document.getElementById('bh').onclick=function(){if(sel<0||given[sel]){MPO.toast('💡','İpucu','Önce boş bir hücre seçin');return;}puzzle[sel]=solution[sel];given[sel]=true;if(notes[sel])notes[sel].clear();paint();checkWin();};
-document.addEventListener('keydown',function(e){if(sel<0)return;var r=Math.floor(sel/N),c=sel%N;if(e.key==='ArrowUp'&&r>0){sel-=N;paint();e.preventDefault();}else if(e.key==='ArrowDown'&&r<N-1){sel+=N;paint();e.preventDefault();}else if(e.key==='ArrowLeft'&&c>0){sel-=1;paint();e.preventDefault();}else if(e.key==='ArrowRight'&&c<N-1){sel+=1;paint();e.preventDefault();}else if(/^[1-9]$/.test(e.key))place(parseInt(e.key,10));else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')place(0);});
+document.addEventListener('keydown',function(e){if(sel<0)return;var r=Math.floor(sel/N),c=sel%N;if(e.key==='ArrowUp'&&r>0){focusCell(sel-N);e.preventDefault();}else if(e.key==='ArrowDown'&&r<N-1){focusCell(sel+N);e.preventDefault();}else if(e.key==='ArrowLeft'&&c>0){focusCell(sel-1);e.preventDefault();}else if(e.key==='ArrowRight'&&c<N-1){focusCell(sel+1);e.preventDefault();}else if(/^[1-9]$/.test(e.key))place(parseInt(e.key,10));else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')place(0);});
 function initPage(){newGame();}
 window.initPage=initPage;
 </script>
